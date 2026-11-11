@@ -1,6 +1,7 @@
 # Hotkeys that run commands. Window management keys live in the window manager config.
 # NOTE: Remove when using AeroSpace
 
+# Might want to run 'skhd --restart-service' after changes
 alt - return : $HOME/.config/scripts/popup shell
 alt - m : $HOME/.config/scripts/popup mail
 alt - p : $HOME/.config/scripts/popup pass

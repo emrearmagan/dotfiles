@@ -40,8 +40,11 @@ return {
 
 		require("ufo").setup({
 			provider_selector = function(bufnr)
+				if vim.b[bufnr].atlas_diff then
+					return ""
+				end
 				for _, win in ipairs(vim.fn.win_findbuf(bufnr)) do
-					if vim.w[win].codediff_restore then
+					if vim.w[win].codediff_restore or vim.w[win].atlas_diff then
 						return ""
 					end
 				end
@@ -52,11 +55,14 @@ return {
 			fold_virt_text_handler = fold_virt_text,
 		})
 
-		-- Atlas manages its own diff folds.
+		-- Atlas manages its own diff folds, also on real files it shows from the working tree.
 		vim.api.nvim_create_autocmd("BufWinEnter", {
 			callback = function(event)
-				if vim.b[event.buf].atlas_diff then
+				if vim.b[event.buf].atlas_diff or vim.w.atlas_diff then
 					require("ufo").detach(event.buf)
+				else
+					-- ufo never attaches a detached buffer again by itself.
+					require("ufo").attach(event.buf)
 				end
 			end,
 		})

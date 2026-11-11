@@ -145,6 +145,12 @@ return {
 						-- tabpage is a Diffview.
 						{
 							"n",
+							"q",
+							require("diffview.actions").close,
+							{ desc = "Close the diffview" },
+						},
+						{
+							"n",
 							"<tab>",
 							require("diffview.actions").select_next_entry,
 							{ desc = "Open the diff for the next file" },
@@ -271,6 +277,12 @@ return {
 						},
 					},
 					file_panel = {
+						{
+							"n",
+							"q",
+							require("diffview.actions").close,
+							{ desc = "Close the diffview" },
+						},
 						{
 							"n",
 							"j",

@@ -81,8 +81,10 @@ return {
 						end
 						vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 						for _, win in ipairs(vim.fn.win_findbuf(buf)) do
-							vim.wo[win].foldmethod = "expr"
-							vim.wo[win].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+							if not vim.wo[win].diff then
+								vim.wo[win].foldmethod = "expr"
+								vim.wo[win].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+							end
 						end
 					end))
 				end,
