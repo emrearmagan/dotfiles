@@ -116,7 +116,7 @@ brew "xcbeautify"           # xcode build formatter (duplicate)
 # ───────────────────────────────
 # Desktop UI & Automation
 # ───────────────────────────────
-# sketchybar, skhd and ollama are started as services by setup.d/macos.sh.
+# sketchybar and skhd are started as services by setup.d/macos.sh.
 # borders is only needed with AeroSpace; OmniWM draws its own borders.
 # brew "borders"               # window borders
 brew "sketchybar"              # status bar

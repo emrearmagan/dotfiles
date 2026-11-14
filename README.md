@@ -1,4 +1,4 @@
-# Emre`s dotfiles
+# dotfiles
 
 > **⚠️ Caution**  
 >  Before using these dotfiles, you should **fork this repository**, review the code, and remove anything you **don’t want or need**.  
