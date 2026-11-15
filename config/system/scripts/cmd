@@ -34,7 +34,7 @@ need awk
 need sed
 need tr
 
-MODEL="openai-codex/gpt-5.6-luna"
+MODEL="openai/gpt-5.6-luna"
 REQUEST="$*"
 
 PROMPT="You translate natural-language requests into shell commands.

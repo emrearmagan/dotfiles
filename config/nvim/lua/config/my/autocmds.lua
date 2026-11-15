@@ -126,6 +126,32 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+vim.api.nvim_create_autocmd("FileType", {
+	group = augroup("gitcommit_ai"),
+	pattern = "gitcommit",
+	callback = function(event)
+		vim.keymap.set({ "n", "i" }, "<C-g>", function()
+			local output = vim.fn.tempname()
+			vim.cmd.stopinsert()
+			vim.cmd("botright 12new")
+			local window = vim.api.nvim_get_current_win()
+			vim.bo.bufhidden = "wipe"
+			vim.fn.jobstart({ "sh", "-c", 'ai-commit-msg > "$1"', "ai-commit-msg", output }, {
+				term = true,
+				on_exit = vim.schedule_wrap(function(_, status)
+					if status == 0 then
+						local message = vim.fn.readfile(output)
+						vim.api.nvim_win_close(window, true)
+						vim.api.nvim_buf_set_lines(event.buf, 0, 1, false, message)
+					end
+					vim.fn.delete(output)
+				end),
+			})
+			vim.cmd.startinsert()
+		end, { buffer = event.buf, desc = "Generate AI commit message" })
+	end,
+})
+
 vim.api.nvim_create_autocmd({ "FileType" }, {
 	group = augroup("json_conceal"),
 	pattern = { "json", "jsonc", "json5" },

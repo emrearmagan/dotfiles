@@ -393,6 +393,14 @@ wk.add({
 
 	-- Core LSP Actions
 	{
+		"<leader>ca",
+		function()
+			require("actions-preview").code_actions()
+		end,
+		desc = "Code Actions",
+		mode = { "n", "v" },
+	},
+	{
 		"<leader>cf",
 		function()
 			local range

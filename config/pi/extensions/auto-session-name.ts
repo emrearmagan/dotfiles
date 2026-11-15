@@ -123,9 +123,9 @@ function namingModel(ctx: ExtensionContext): Model<any> | undefined {
   const provider = process.env.PI_AUTO_SESSION_NAME_PROVIDER;
   const id = process.env.PI_AUTO_SESSION_NAME_MODEL;
   if (provider && id) return ctx.modelRegistry.find(provider, id);
-  // Naming doesn't need the main model; use a cheaper Codex one when it exists
-  if (ctx.model?.provider === "openai-codex") {
-    return ctx.modelRegistry.find("openai-codex", "gpt-5.6-luna") ?? ctx.model;
+  // Naming doesn't need the main model; use a cheaper OpenAI one when it exists
+  if (ctx.model?.provider === "openai") {
+    return ctx.modelRegistry.find("openai", "gpt-5.6-luna") ?? ctx.model;
   }
   return ctx.model;
 }
