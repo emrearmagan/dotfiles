@@ -37,6 +37,10 @@ cpath() {
   [[ -e "$1" ]] || { echo "usage: cppath <file-or-directory>" >&2; return 1; }
   printf '%s' "${1:A}" | pbcopy
 }
+cpimg() {
+  [[ -f "$1" ]] || { echo "usage: cpimg <image>" >&2; return 1; }
+  osascript -e "set the clipboard to POSIX file \"${1:A}\""
+}
 
 # Shortcuts
 alias dl="cd ~/Downloads"

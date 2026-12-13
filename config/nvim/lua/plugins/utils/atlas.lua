@@ -46,10 +46,13 @@ return {
 					hidden = false,
 				},
 				comment_display = "virtual_lines", -- "virtual_lines" or compact "virtual_text" hints.
-				lsp = {
-					enabled = true,
+				worktree = {
 					dir = nil,
 					link = {},
+					on_create = nil,
+				},
+				lsp = {
+					enabled = true,
 				},
 				explorer = {
 					grouped = true, -- Group changed files by directory.
@@ -70,6 +73,7 @@ return {
 					["emrearmagan/*"] = "~/development/*",
 					["emrearmagan/*.nvim"] = "~/development/nvim/*.nvim",
 					["emrearmagan/atlas.nvim"] = "~/development/nvim/atlas/atlas.nvim",
+					["foodhumble-group/Foodhumble-project"] = "~/development/projects/foodhumble/Foodhumble-project",
 				},
 			},
 

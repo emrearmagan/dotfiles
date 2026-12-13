@@ -14,8 +14,5 @@ require("vim._core.ui2").enable({
 		targets = {
 			bufwrite = "msg",
 		},
-		msg = {
-			timeout = 1,
-		},
 	},
 })

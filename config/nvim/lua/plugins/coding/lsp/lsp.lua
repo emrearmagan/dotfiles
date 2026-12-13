@@ -156,6 +156,10 @@ return {
 			})
 			vim.lsp.enable("sourcekit")
 
+			-- C/C++ (macOS native clangd from the CLI Tools).
+			vim.lsp.config("clangd", { capabilities = capabilities })
+			vim.lsp.enable("clangd")
+
 			-- YAML
 			vim.lsp.config("yamlls", {
 				filetypes = { "yaml", "j2" },
