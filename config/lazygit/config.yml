@@ -37,7 +37,7 @@ quitOnTopLevelReturn: true
 # Uncomment if you want per-repo overrides later
 # localConfig:
 #   enabled: true
-# Uses opencode for AI commit messages
+# Uses pi for AI commit messages
 customCommands:
   - key: "<c-o>"
     description: "Pick AI commit"

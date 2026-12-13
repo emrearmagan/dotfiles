@@ -61,7 +61,6 @@ brew "s-sigdel/tap/vimhjkl" # vim trainer
 brew "tmux"                 # terminal multiplexer
 brew "lazygit"              # git ui
 brew "gh"                   # github cli
-brew "opencode"             # ai code cli
 brew "pi-coding-agent"      # ai code cli
 brew "maki"                 # ai code cli
 

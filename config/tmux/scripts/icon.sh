@@ -23,9 +23,6 @@ get_icon() {
 	*ssh*)
 		echo "󰣀"
 		;;
-	*opencode*)
-		echo "󰚩"
-		;;
 	pi | pi-*)
 		echo ""
 		;;
