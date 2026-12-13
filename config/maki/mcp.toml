@@ -1,3 +1,5 @@
+# Generated from config/mcp/mcp.json by setup.d/mcp.sh. Edit that file instead.
+
 [mcp.github]
 url = "https://api.githubcopilot.com/mcp/"
 headers = { Authorization = "Bearer ${GITHUB_ACCESS_TOKEN}" }

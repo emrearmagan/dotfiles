@@ -3,7 +3,7 @@
     "github": {
       "url": "https://api.githubcopilot.com/mcp/",
       "headers": {
-        "Authorization": "!echo Bearer $(gh auth token)"
+        "Authorization": "Bearer ${GITHUB_ACCESS_TOKEN}"
       }
     },
     "context7": {
