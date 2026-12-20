@@ -22,7 +22,6 @@ link "config/git/.gitignore_global" ".gitignore_global"
 
 link "config/wezterm" ".config/wezterm"
 link "config/kitty" ".config/kitty"
-link "config/ghostty" ".config/ghostty"
 link "config/tmux" ".config/tmux"
 link "config/nvim" ".config/nvim"
 link "config/vim/vimrc" ".vimrc"
@@ -36,7 +35,7 @@ link "config/sketchybar" ".config/sketchybar"
 link "config/borders" ".config/borders"
 
 link "config/pi" ".pi/agent"
-link "config/mcp/mcp.json" ".pi/agent/mcp.json"
+link "config/agents/mcp.json" ".pi/agent/mcp.json"
 link "config/claude/settings.json" ".claude/settings.json"
 link "config/cursor/hooks.json" ".cursor/hooks.json"
 link "config/codex/hooks.json" ".codex/hooks.json"
@@ -49,12 +48,10 @@ for skill in "$REPO_ROOT"/config/agents/skills/*/; do
 	skill=$(basename "$skill")
 	link "config/agents/skills/$skill" ".claude/skills/$skill"
 done
-link "config/mcp/mcp.json" ".config/mcp/mcp.json"
 
 link "config/btop" ".config/btop"
 link "config/ripgrep" ".config/ripgrep"
 link "config/worktrunk" ".config/worktrunk"
 link "config/tealdeer" ".config/tealdeer"
-link "config/eilmeldung" ".config/eilmeldung"
 link "config/matcha" ".config/matcha"
 link "config/maki" ".config/maki"

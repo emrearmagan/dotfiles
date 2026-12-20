@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
 
-# Sync config/mcp/mcp.json to every agent.
-# pi reads mcp.json directly (linked in dotfiles.sh). Claude Code, Codex, Cursor and maki
-# each want their own format, so they get generated configs.
+# Sync config/agents/mcp.json to every agent.
+#   pi:     ~/.pi/agent/mcp.json (symlink, see dotfiles.sh)
+#   maki:   config/maki/mcp.toml
+#   cursor: ~/.cursor/mcp.json
+#   claude: ~/.claude.json (via claude mcp add-json)
+#   codex:  ~/.codex/config.toml
+# pi reads mcp.json directly. The others each want their own format, so they get generated configs.
 #
 # Usage:
 #   ./setup --tag mcp
@@ -10,7 +14,7 @@
 # Keep mcp.json portable: reference secrets as "${VAR}" ("Bearer ${VAR}" for Authorization).
 # pi's "!cmd" values only work in pi.
 
-MCP_SOURCE="$REPO_ROOT/config/mcp/mcp.json"
+MCP_SOURCE="$REPO_ROOT/config/agents/mcp.json"
 # Names synced last run, so servers deleted from mcp.json get removed from Claude and Codex too.
 MCP_STATE="${XDG_STATE_HOME:-$HOME/.local/state}/mcp-sync/servers"
 
@@ -51,7 +55,7 @@ def codex:
 	| "", "[mcp_servers.\($n | tkey)]", (if .url then codex_http else codex_stdio end);
 
 def maki:
-	"# Generated from config/mcp/mcp.json by setup.d/mcp.sh. Edit that file instead.",
+	"# Generated from config/agents/mcp.json by setup.d/mcp.sh. Edit that file instead.",
 	(.mcpServers | to_entries[] | .key as $n | .value
 	| "", "[mcp.\($n | tkey)]",
 	  (if .url then "url = \(.url | tojson)", (if .headers then "headers = \(.headers | tval)" else empty end)

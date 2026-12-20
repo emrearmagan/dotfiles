@@ -2,7 +2,7 @@ auth.json
 trust.json
 sessions/
 pi-web-access/
-# this is taken from ~/.config/mcp
+# mcp.json is linked here from config/agents by dotfiles.sh
 mcp*.json
 models-store.json
 

@@ -20,10 +20,10 @@ defaults write com.apple.spaces spans-displays -bool false
 osascript -e 'tell application "System Events" to if exists login item "AeroSpace" then delete login item "AeroSpace"'
 osascript -e 'tell application "System Events" to if not (exists login item "OmniWM") then make login item at end with properties {path:"/Applications/OmniWM.app", hidden:false}'
 
-brew services start sketchybar
+brew services restart sketchybar
 skhd --start-service
 
-# Import RSS feeds; existing feeds are kept, not duplicated.
-pgrep -xq eilmeldung || eilmeldung --import-opml "$REPO_ROOT/config/eilmeldung/feeds.opml"
+# Set the wallpaper on every desktop.
+osascript -e "tell application \"System Events\" to tell every desktop to set picture to \"$REPO_ROOT/config/wallpaper/forest.png\""
 
 defaults write mo.com.sleeplessmind.kindaVim appsToIgnore -string '["com.tinycast.app","net.kovidgoyal.kitty","com.mitchellh.ghostty","com.github.wez.wezterm","com.googlecode.iterm2","com.raycast-x.macos","net.kovidgoyal.kitty-quick-access"]'

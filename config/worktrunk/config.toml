@@ -1,5 +1,17 @@
 worktree-path = "{{ repo_path }}/../worktrees/{{ repo }}/{{ branch | sanitize }}"
 
+# Copy ignored files like .env into new worktrees, but only what the repo lists in .worktreeinclude.
+[pre-start]
+seed = "wt step copy-ignored --require-include"
+
+# Clean up after a removed worktree: close its wt open window (unless you're looking at it) and forget it in zoxide.
+[post-remove]
+tmux = '''
+name=$(printf '%s' '{{ repo | sanitize }}-{{ branch | sanitize }}' | tr -c '[:alnum:]_-' '-')
+[ "$(tmux display-message -p '#W' 2>/dev/null)" = "$name" ] || tmux kill-window -t ":=$name" 2>/dev/null || true
+'''
+zoxide = "zoxide remove '{{ worktree_path }}' 2>/dev/null || true"
+
 [aliases]
 review = "wt-review {{ args }}"
 # Remove extra worktrees, keeping branches and uncommitted changes.
@@ -19,10 +31,11 @@ printf '%s' "$paths" | jq -j '.[] + "\u0000"' | xargs -0 wt remove --foreground 
 '''
 # wt open <branch> [--create]
 # Fetch, create or reuse the worktree and give it a window in the current tmux session.
+# New branches start from the fresh remote default branch, not a possibly stale local one.
 # {% raw %} defers the window name to `wt switch`, so it uses the target branch.
 open = '''
 git fetch --quiet origin &&
-wt switch {{ args }} --no-cd -x sh -- -c '
+wt switch {{ args }} --base '{{ remote }}/{{ default_branch }}' --no-cd -x sh -- -c '
   set -eu
   name=$(printf "%s" "$1" | tr -c "[:alnum:]_-" "-")
   tmux new-window -dS -n "$name" -c "$PWD"

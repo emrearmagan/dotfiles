@@ -7,7 +7,6 @@ tap "momenbasel/tap", trusted: true
 tap "floatpane/matcha", trusted: true
 tap "josejuanqm/tap", trusted: true
 tap "koekeishiya/formulae", trusted: true
-tap "christo-auer/eilmeldung", "https://github.com/christo-auer/eilmeldung", trusted: true
 tap "neur0map/tap", trusted: true
 tap "s-sigdel/tap", trusted: true
 
@@ -53,7 +52,6 @@ brew "zsh-completions"      # zsh completions
 brew "zsh-vi-mode"            # zsh vi key bindings
 brew "fzf-tab"              # fzf based zsh autocomplete
 brew "ical-buddy"           # calendar cli
-brew "christo-auer/eilmeldung/eilmeldung" # rss reader
 
 # Core Dev Tools
 brew "neovim"               # editor
@@ -137,6 +135,7 @@ cask "swiftformat-for-xcode" # xcode swift formatter
 
 cask "tinycast"             # spotlight replacement
 cask "cleanshot"            # screenshots and screen recording
+cask "upscayl"              # ai image upscaler
 cask "google-chrome"        # web browser
 cask "readdle-spark"        # email client
 cask "floatpane/matcha/matcha"

@@ -37,6 +37,7 @@ encodings.xml
 Config.swift
 .env
 .worktrees
+.worktreeinclude
 .reviews
 .claude/settings.local.json
 **/.pi/tasks/
