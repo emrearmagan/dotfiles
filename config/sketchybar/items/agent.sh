@@ -1,8 +1,11 @@
 #!/bin/bash
+
+# Coding agent status chips. Click for details.
+
 sketchybar --add event agent_status_change
 
 chip_common=(
-	icon.font="$FONT:Semibold:$ICON_SIZE"
+	icon.font="$ICON_FONT"
 	label.font="$FONT:Semibold:$FONT_SIZE"
 	drawing=off
 	padding_left=4
@@ -13,7 +16,7 @@ subs=(mouse.clicked mouse.exited mouse.exited.global front_app_switched)
 
 sketchybar --add item agent.chip.1 left \
 	--set agent.chip.1 "${chip_common[@]}" updates=on update_freq=30 \
-	padding_left=18 popup.align=left popup.height=26 \
+	padding_left=9 popup.align=left popup.height=26 \
 	--subscribe agent.chip.1 agent_status_change system_woke "${subs[@]}"
 
 sketchybar --add item agent.chip.2 left \

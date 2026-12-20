@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# Open taskbook tasks, a check mark when there are none.
+
 source "$HOME/.config/sketchybar/colors.sh"
 source "$HOME/.config/sketchybar/icons.sh"
 

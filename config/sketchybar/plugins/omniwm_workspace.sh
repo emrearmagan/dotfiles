@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# Highlights the focused OmniWM workspace.
+
 source "$CONFIG_DIR/colors.sh"
 
 FOCUSED_WORKSPACE="${FOCUSED_WORKSPACE:-$(omniwmctl query active-workspace --format json 2>/dev/null | jq -r '.result.payload.workspace.rawName // empty')}"

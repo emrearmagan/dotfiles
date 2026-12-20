@@ -1,11 +1,13 @@
 #!/usr/bin/env sh
 
+# Clock with seconds in a box.
+
 sketchybar --add item clock right \
 	--set clock \
 	update_freq=1 \
 	icon="$CLOCK" \
 	icon.color=$PEACH \
-	icon.font="$FONT:Bold:14.0" \
+	icon.font="$ICON_FONT" \
 	icon.padding_left=6 \
 	icon.padding_right=6 \
 	label.color=$TEXT \

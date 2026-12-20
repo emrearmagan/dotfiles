@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# Volume slider and speaker icon. The slider pops out for a moment when the volume changes.
+
 WIDTH=100
 
 volume_change() {

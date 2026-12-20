@@ -1,5 +1,7 @@
 #!/usr/bin/env sh
 
+# AeroSpace workspaces with their app icons.
+
 # Register the workspace event triggered from aerospace.toml.
 sketchybar --add event aerospace_workspace_change
 
@@ -31,8 +33,8 @@ for sid in $(aerospace list-workspaces --all); do
 done
 
 separator=(
-  icon=􀆊
-  icon.font="$FONT:Semibold:$ICON_SIZE"
+  icon=$SEPARATOR
+  icon.font="$ICON_FONT"
   padding_left=8
   padding_right=8
   label.drawing=off

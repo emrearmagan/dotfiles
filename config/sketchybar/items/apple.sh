@@ -1,14 +1,16 @@
 #!/usr/bin/env sh
 
+# Apple logo with a popup for settings, Activity Monitor and lock screen.
+
 POPUP_OFF="sketchybar --set apple.logo popup.drawing=off"
 POPUP_CLICK_SCRIPT="sketchybar --set \$NAME popup.drawing=toggle"
 
 sketchybar --add item apple.logo left \
 	\
 	--set apple.logo icon=$APPLE \
-	icon.font="$FONT:Black:$FONT_SIZE" \
+	icon.font="$ICON_FONT" \
 	icon.color=$BLUE \
-	background.padding_right=15 \
+	background.padding_right=7 \
 	label.drawing=off \
 	click_script="$POPUP_CLICK_SCRIPT" \
 	\

@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# Bluetooth widget. Magic Mouse/Keyboard/Trackpad expose a battery % via ioreg;
-# AirPods (esp. Max) expose no battery to built-in tools, so for a connected
-# audio device we just show a headphones icon (no %). Hidden when nothing's on.
+
+# Battery of connected Bluetooth devices. AirPods don't report one, so they just get a headphones icon.
 
 source "$HOME/.config/sketchybar/colors.sh"
 source "$HOME/.config/sketchybar/icons.sh"

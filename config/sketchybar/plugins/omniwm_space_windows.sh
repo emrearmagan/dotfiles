@@ -1,10 +1,9 @@
 #!/usr/bin/env sh
+
+# App icons per OmniWM workspace. Pass a workspace id to update just that one.
+
 source "$HOME/.config/sketchybar/icons.sh" # for $ICON_SIZE
 source "$CONFIG_DIR/plugins/icon_map_bg.sh"
-
-# Update label of space.<workspace_id> with app icons from OmniWM
-# - If a workspace id is provided as $1 or via WORKSPACE env, update only that one
-# - If none provided, update ALL workspaces
 
 focused() {
 	omniwmctl query active-workspace --format json 2>/dev/null | jq -r '.result.payload.workspace.rawName // empty'

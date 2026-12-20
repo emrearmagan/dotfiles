@@ -1,11 +1,13 @@
 #!/usr/bin/env sh
 
+# Today's date in a box.
+
 sketchybar --add item calendar right \
 	--set calendar \
 	update_freq=60 \
 	icon="$CALENDAR" \
 	icon.color=$PEACH \
-	icon.font="$FONT:Bold:14.0" \
+	icon.font="$ICON_FONT" \
 	icon.padding_left=6 \
 	icon.padding_right=6 \
 	label.color=$TEXT \

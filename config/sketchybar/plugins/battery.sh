@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# Battery icon for the current charge, orange then red when it gets low. Hidden without a battery.
+
 source "$HOME/.config/sketchybar/icons.sh"
 source "$HOME/.config/sketchybar/colors.sh"
 

@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# Outdated brew packages: count on the bar, the list in the popup.
+
 source "$HOME/.config/sketchybar/colors.sh"
 
 case "$SENDER" in
@@ -16,7 +18,11 @@ esac
 # Filter out any "JSON API ..." lines that appear during Homebrew metadata sync.
 BREW=/opt/homebrew/bin/brew
 [ -x "$BREW" ] || BREW=$(command -v brew)
-LIST=$({ "$BREW" outdated --quiet --formula; "$BREW" outdated --quiet --cask; } 2>/dev/null | grep -v 'JSON API')
+
+# sketchybar starts plugins with SIGCHLD ignored, which makes brew crash on casks. Reset it before running brew.
+brew() { /usr/bin/perl -e '$SIG{CHLD} = "DEFAULT"; exec @ARGV' "$BREW" "$@"; }
+
+LIST=$({ brew outdated --quiet --formula; brew outdated --quiet --cask; } 2>/dev/null | grep -v 'JSON API')
 COUNT=$(printf '%s' "$LIST" | grep -c .)
 
 case "$COUNT" in

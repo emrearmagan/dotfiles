@@ -1,10 +1,9 @@
 #!/usr/bin/env sh
+
+# App icons per AeroSpace workspace. Pass a workspace id to update just that one.
+
 source "$HOME/.config/sketchybar/icons.sh" # for $ICON_SIZE
 source "$CONFIG_DIR/plugins/icon_map_bg.sh"
-
-# Update label of space.<workspace_id> with app icons from Aerospace
-# - If a workspace id is provided as $1 or via WORKSPACE env, update only that one
-# - If none provided, update ALL workspaces
 
 icon_for_apps() {
 	apps_list="$1"

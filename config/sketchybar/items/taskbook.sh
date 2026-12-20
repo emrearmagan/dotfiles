@@ -1,8 +1,12 @@
 #!/bin/bash
 
+# Open taskbook tasks.
+
 taskbook=(
 	update_freq=60
-	icon.font="$FONT:Bold:13.0"
+	padding_left=3
+	padding_right=3
+	icon.font="$ICON_FONT"
 	icon=$TASK
 	icon.color=$BLUE
 	label=$LOADING

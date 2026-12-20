@@ -1,15 +1,21 @@
 #!/bin/bash
-# Minimal system widget: chip icon + "cpu% · mem%". Click for a details popup
-# (CPU / RAM / SSD / Top process).
+
+# CPU over RAM in one slot, plus the busiest process when it gets high. Click for details.
+
+row=(
+	icon.font="$FONT:Bold:8.0" icon.color=$OVERLAY1 icon.padding_right=2 icon.width=22
+	label.font="$FONT:Bold:9.0" label.align=left
+	script="$PLUGIN_DIR/cpu.sh"
+)
+
+sketchybar --add item cpu.top right \
+	--set cpu.top "${row[@]}" width=0 y_offset=4 icon=CPU \
+	--subscribe cpu.top mouse.clicked
 
 sketchybar --add item cpu right \
-	--set cpu \
-	icon=$CPU_ICON icon.color=$GREEN icon.font="$FONT:Bold:13.0" \
-	label.font="$FONT:Semibold:12.0" \
-	padding_left=6 padding_right=6 \
+	--set cpu "${row[@]}" y_offset=-4 padding_left=3 icon=RAM \
 	update_freq=5 \
 	popup.align=right popup.height=22 \
-	script="$PLUGIN_DIR/cpu.sh" \
 	--subscribe cpu mouse.clicked mouse.exited mouse.exited.global front_app_switched
 
 # Popup rows (monospace so the columns line up).

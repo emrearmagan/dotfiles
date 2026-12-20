@@ -6,7 +6,7 @@ sketchybar --add item bluetooth right \
 	--set bluetooth \
 	drawing=off \
 	update_freq=120 \
-	icon=$BLUETOOTH icon.color=$BLUE icon.font="$FONT:Bold:13.0" \
+	icon=$BLUETOOTH icon.color=$BLUE icon.font="$ICON_FONT" \
 	label.font="$FONT:Semibold:12.0" \
 	padding_left=4 padding_right=4 \
 	script="$PLUGIN_DIR/bluetooth.sh"

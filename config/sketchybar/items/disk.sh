@@ -3,7 +3,7 @@
 
 sketchybar --add item disk right \
 	--set disk \
-	icon=$DISK_ICON icon.color=$SAPPHIRE icon.font="$FONT:Bold:13.0" \
+	icon=$DISK_ICON icon.color=$SAPPHIRE icon.font="$ICON_FONT" \
 	label.font="$FONT:Semibold:12.0" \
 	padding_left=4 padding_right=4 \
 	update_freq=300 \

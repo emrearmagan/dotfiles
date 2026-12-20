@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Install JetBrains Mono Nerd Font, SF Pro, and both SketchyBar app fonts.
-# SketchyBar's status icons use SF Symbols from SF Pro.
+# SketchyBar's icons come from the Nerd Font, its text from SF Pro.
 #
 # Usage:
 #   ./setup --tag fonts

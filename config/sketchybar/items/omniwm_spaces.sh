@@ -1,5 +1,7 @@
 #!/usr/bin/env sh
 
+# OmniWM workspaces with their app icons. Click one to switch.
+
 # Register the workspace events triggered from omniwm_events.sh.
 sketchybar --add event omniwm_workspace_change
 sketchybar --add event omniwm_windows_change
@@ -16,9 +18,9 @@ for sid in $workspaces; do
 	sketchybar --add item space."$sid" left \
 		--subscribe space."$sid" omniwm_workspace_change \
 		--set space."$sid" \
-		background.color=$BACKGROUND_1 \
-		background.border_color=$BACKGROUND_2 \
-		background.border_width=2 \
+		background.color=$SURFACE0 \
+		background.height=23 \
+		background.corner_radius=9 \
 		background.drawing=off \
 		background.padding_right=3 \
 		background.padding_top=4 \
@@ -39,10 +41,10 @@ for sid in $workspaces; do
 done
 
 separator=(
-  icon=􀆊
-  icon.font="$FONT:Semibold:$ICON_SIZE"
+  icon=$SEPARATOR
+  icon.font="$ICON_FONT"
   padding_left=8
-  padding_right=8
+  padding_right=10
   label.drawing=off
   icon.color=$WHITE
 )

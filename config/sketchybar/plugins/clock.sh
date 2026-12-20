@@ -1,7 +1,5 @@
 #!/bin/sh
 
-# The $NAME variable is passed from sketchybar and holds the name of
-# the item invoking this script:
-# https://felixkratz.github.io/SketchyBar/config/events#events-and-scripting
+# 12h clock with seconds.
 
 sketchybar --set "$NAME" label="$(date '+%I:%M:%S %p')"

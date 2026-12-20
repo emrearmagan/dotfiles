@@ -1,6 +1,8 @@
+# Date and time.
+
 calendar=(
 	# icon=cal
-	icon.font="$FONT:Black:12.0"
+	icon.font="$FONT:Semibold:$FONT_SIZE"
 	icon.padding_right=0
 	label.width=45
 	label.align=right

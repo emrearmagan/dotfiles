@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
-# Collapsed: "cpu% · mem%". Popup: CPU / RAM / SSD / Top process.
+
+# CPU over RAM, plus the busiest process when it gets high. Click for details.
 
 source "$HOME/.config/sketchybar/colors.sh"
+
+LABEL_PADDING=3 # sketchybarrc's default label.padding_right
+MAX_NAME=12
 
 top_process() {
 	ps -A -r -o %cpu=,comm= 2>/dev/null | head -1
@@ -9,6 +13,14 @@ top_process() {
 
 top_memory_process() {
 	ps -A -m -o %mem=,comm= 2>/dev/null | head -1
+}
+
+# "12.3 /path/to/com.apple.Foo" -> "Foo", cut to MAX_NAME characters.
+process_name() {
+	awk -v max="$MAX_NAME" '{
+		$1 = ""; sub(/^ /, ""); sub(/.*\//, ""); sub(/com\.apple\./, "")
+		if (length($0) > max) printf "%s…", substr($0, 1, max); else printf "%s", $0
+	}'
 }
 
 used_memory_percent() {
@@ -25,29 +37,50 @@ used_memory_percent() {
 		}'
 }
 
+# White normally, yellow from $2, red from $3.
+level_color() {
+	if [ "$1" -ge "$3" ]; then printf '%s' "$RED"; elif [ "$1" -ge "$2" ]; then printf '%s' "$YELLOW"; else printf '%s' "$WHITE"; fi
+}
+
+# Width of a row without the padding align_rows added to it.
+text_width() {
+	sketchybar --query "$1" | jq --argjson base "$LABEL_PADDING" \
+		'([.bounding_rects[]?.size[0]] | max // 0) - (.label.padding_right - $base) | floor'
+}
+
+# Both rows share one slot (cpu.top has width=0), so pad the shorter one to keep them left-aligned.
+align_rows() {
+	local top bottom
+	sleep 0.05 # let sketchybar lay out the new labels before measuring
+	top=$(text_width cpu.top)
+	bottom=$(text_width cpu)
+	sketchybar --set cpu.top label.padding_right=$((LABEL_PADDING + (bottom > top ? bottom - top : 0))) \
+		--set cpu label.padding_right=$((LABEL_PADDING + (top > bottom ? top - bottom : 0)))
+}
+
 update_summary() {
+	local user sys cpu mem cpu_label mem_label name
 	read -r user sys <<<"$(top -l 1 -n 0 2>/dev/null | awk '/CPU usage/{u=$3;s=$5} END{gsub(/%/,"",u);gsub(/%/,"",s);print u, s}')"
 	cpu=$(awk "BEGIN{printf \"%.0f\", ${user:-0}+${sys:-0}}")
-
 	mem=$(used_memory_percent) || return
 
-	if [ "$cpu" -ge 80 ]; then col=$RED; elif [ "$cpu" -ge 50 ]; then col=$YELLOW; else col=$GREEN; fi
-
 	cpu_label="${cpu}%"
-	if [ "$cpu" -gt 50 ]; then
-		top_name=$(top_process | awk '{$1=""; sub(/^ /,""); sub(/.*\//,""); sub(/com\.apple\./,""); printf "%s", $0}')
-		[ -z "$top_name" ] || cpu_label="$cpu_label $top_name"
+	if [ "$cpu" -ge 50 ]; then
+		name=$(top_process | process_name)
+		[ -z "$name" ] || cpu_label="$cpu_label $name"
 	fi
 
 	mem_label="${mem}%"
-	if [ "$mem" -gt 80 ]; then
-		top_mem_name=$(top_memory_process | awk '{$1=""; sub(/^ /,""); sub(/.*\//,""); sub(/com\.apple\./,""); printf "%s", $0}')
-		[ -z "$top_mem_name" ] || mem_label="$mem_label $top_mem_name"
+	if [ "$mem" -ge 80 ]; then
+		name=$(top_memory_process | process_name)
+		[ -z "$name" ] || mem_label="$mem_label $name"
 	fi
 
-	sketchybar --set cpu icon.color="$col" label="$cpu_label · $mem_label" \
+	sketchybar --set cpu.top label="$cpu_label" label.color="$(level_color "$cpu" 50 80)" \
+		--set cpu label="$mem_label" label.color="$(level_color "$mem" 80 90)" \
 		--set cpu.row.1 label="CPU   ${cpu}%" \
 		--set cpu.row.2 label="RAM   ${mem}%"
+	align_rows
 }
 
 update_details() {

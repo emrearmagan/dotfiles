@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# Unread inbox count from the matcha daemon.
+
 source "$HOME/.config/sketchybar/colors.sh"
 source "$HOME/.config/sketchybar/icons.sh"
 

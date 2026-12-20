@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# Highlights the focused AeroSpace workspace.
+
 source "$CONFIG_DIR/colors.sh"
 
 if [ "$1" = "$FOCUSED_WORKSPACE" ]; then

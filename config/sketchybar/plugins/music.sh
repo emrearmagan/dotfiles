@@ -1,6 +1,6 @@
 #!/bin/bash
-# Apple Music now-playing (icon + "title — artist") via AppleScript.
-# Hidden unless a track is playing.
+
+# What's playing in Apple Music, hidden when nothing plays.
 
 source "$HOME/.config/sketchybar/colors.sh"
 source "$HOME/.config/sketchybar/icons.sh"

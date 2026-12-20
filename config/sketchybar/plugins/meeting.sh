@@ -1,5 +1,6 @@
 #!/bin/bash
-# Headline = next meeting; popup = upcoming events (today + 3 days).
+
+# Next meeting today on the bar, the next few days in the popup.
 
 source "$HOME/.config/sketchybar/colors.sh"
 source "$HOME/.config/sketchybar/icons.sh"

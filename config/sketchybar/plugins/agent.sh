@@ -1,5 +1,6 @@
 #!/bin/bash
-# Renders agent chips and popups from ~/.cache/agent-status/*.status.
+
+# Agent chips and their popups, from ~/.cache/agent-status/*.status.
 
 source "$HOME/.config/sketchybar/colors.sh"
 source "$HOME/.config/sketchybar/icons.sh"

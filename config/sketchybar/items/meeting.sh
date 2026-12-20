@@ -3,7 +3,7 @@
 
 meeting=(
 	icon="$CALENDAR"
-	icon.font="$FONT:Black:12.0"
+	icon.font="$ICON_FONT"
 	label=""
 	label.max_chars=50
 	padding_left=4
@@ -22,7 +22,7 @@ sketchybar --add item meeting right \
 for i in 1 2 3 4 5 6; do
 	sketchybar --add item meeting.row.$i popup.meeting \
 		--set meeting.row.$i drawing=off \
-		icon=􀀁 icon.color=$SAPPHIRE icon.font="$FONT:Bold:7.0" icon.padding_left=12 \
+		icon=$BULLET icon.color=$SAPPHIRE icon.font="$NERD_FONT:Regular:12.0" icon.padding_left=12 \
 		label.font="$FONT:Semibold:12.0" label.padding_right=16 label.color=$LABEL_COLOR \
 		click_script="sketchybar --set meeting popup.drawing=off"
 done

@@ -34,11 +34,11 @@ sketchybar --bar "${bar[@]}"
 # Setting up default values
 defaults=(
   updates=when_shown
-  icon.font="$FONT:Bold:14.0"
+  icon.font="$ICON_FONT"
   icon.color=$ICON_COLOR
   icon.padding_left=$PADDINGS
   icon.padding_right=$PADDINGS
-  label.font="$FONT:Semibold:13.0"
+  label.font="$FONT:Semibold:$FONT_SIZE"
   label.color=$LABEL_COLOR
   label.padding_left=$PADDINGS
   label.padding_right=$PADDINGS
@@ -70,36 +70,32 @@ source "$ITEM_DIR/agent.sh"
 
 # Right
 source "$ITEM_DIR/date_time.sh"
-source "$ITEM_DIR/vpn.sh"
 source "$ITEM_DIR/ssh.sh"
+source "$ITEM_DIR/docker.sh"
+source "$ITEM_DIR/vpn.sh"
 # source "$ITEM_DIR/clock.sh"
 # source "$ITEM_DIR/calendar.sh"
 
 source "$ITEM_DIR/brew.sh"
-source "$ITEM_DIR/taskbook.sh"
+# source "$ITEM_DIR/taskbook.sh"
 source "$ITEM_DIR/mail.sh"
+source "$ITEM_DIR/volume.sh"
 source "$ITEM_DIR/battery.sh"
 
 source "$ITEM_DIR/meeting.sh"
-source "$ITEM_DIR/volume.sh"
 source "$ITEM_DIR/music.sh"
 source "$ITEM_DIR/cpu.sh"
+# source "$ITEM_DIR/network.sh"
 # source "$ITEM_DIR/disk.sh"
 # source "$ITEM_DIR/bluetooth.sh"
 
 status_bracket=(
-  background.color=$BACKGROUND_1
-  background.border_color=$BACKGROUND_2
-  background.border_width=2
-  background.padding_left=20
+  background.color=$SURFACE0
+  background.height=23
 )
-sketchybar --add bracket status battery mail brew taskbook vpn ssh \
+sketchybar --add bracket status battery volume volume_icon mail docker brew vpn ssh \
            --set status "${status_bracket[@]}"
 
-sketchybar --set battery padding_left=10
-sketchybar --set brew padding_right=4
-sketchybar --set taskbook padding_right=5
-sketchybar --set taskbook padding_left=3
 ############## FINALIZING THE SETUP ##############
 sketchybar --update
 
