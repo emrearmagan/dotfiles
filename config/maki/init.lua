@@ -25,6 +25,13 @@ maki.setup({
 	},
 })
 
+-------------------- Plugins ------------------------
+
+require("agents")
+require("atlas_notes")
+require("clipboard")
+require("copy_command")
+
 -------------------- Keymaps ------------------------
 
 maki.keymap.set("n", "<C-b>", function()

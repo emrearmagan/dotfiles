@@ -1,4 +1,4 @@
 [permissions]
-net = false
-env = false
+net = true
+env = true
 agent = false

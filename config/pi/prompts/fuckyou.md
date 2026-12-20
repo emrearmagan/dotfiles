@@ -23,7 +23,7 @@ If there's no friction → stop and report "no actionable signals."
 
 ## Step 2 — Locate the culprit skill
 
-If `$1` is provided, target that skill directly. Otherwise:
+If `$ARGUMENTS` is provided, target that skill directly. Otherwise:
 
 List all skills:
 `find ~/dotfiles -path '*/skills/*/SKILL.md' -o -path '*/commands/*.md' 2>/dev/null`
