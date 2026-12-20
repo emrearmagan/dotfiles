@@ -1,5 +1,5 @@
 #!/bin/bash
-# Unread INBOX count from the matcha daemon; click to open matcha.
+# Unread mail from Spark; click to open Spark.
 
 mail=(
 	icon=$MAIL
@@ -9,8 +9,8 @@ mail=(
 	label.padding_left=-1
 	label.drawing=off
 	script="$PLUGIN_DIR/mail.sh"
-	click_script="$HOME/.config/scripts/popup mail"
-	update_freq=60
+	click_script="$HOME/.config/skhd/spark-toggle"
+	update_freq=30
 	padding_left=3
 	padding_right=3
 )

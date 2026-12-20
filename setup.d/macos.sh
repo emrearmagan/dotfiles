@@ -20,6 +20,9 @@ defaults write com.apple.spaces spans-displays -bool false
 osascript -e 'tell application "System Events" to if exists login item "AeroSpace" then delete login item "AeroSpace"'
 osascript -e 'tell application "System Events" to if not (exists login item "OmniWM") then make login item at end with properties {path:"/Applications/OmniWM.app", hidden:false}'
 
+# Start Spark hidden at login.
+osascript -e 'tell application "System Events" to if not (exists login item "Spark Desktop") then make login item at end with properties {path:"/Applications/Spark Desktop.app", hidden:true}'
+
 brew services restart sketchybar
 skhd --start-service
 

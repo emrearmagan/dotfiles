@@ -7,19 +7,19 @@
 #   popup <name>
 #
 # Notes:
-#   - Popups: mail, shell, pass, tasks, notes
+#   - Popups: shell, pass, tasks, notes
 #   - Each name is its own kitty instance, so every popup keeps its own state
 #   - The shared look (border, rounding, opacity) lives in ~/.config/kitty/popup.conf
 #   - Popups start in $HOME; default size is 120x40 and a popup can override it
 #
 # Examples:
-#   popup mail
+#   popup shell
 #   popup pass
 
 set -euo pipefail
 
 usage() {
-	printf 'Usage: popup <mail|shell|pass|tasks|notes>\n'
+	printf 'Usage: popup <shell|pass|tasks|notes>\n'
 }
 
 if [[ "${1:-}" == -h || "${1:-}" == --help ]]; then
@@ -32,11 +32,6 @@ columns=120
 lines=40
 
 case "$name" in
-mail)
-	cmd="matcha"
-	columns=180
-	lines=50
-	;;
 shell)
 	cmd="exec zsh"
 	;;

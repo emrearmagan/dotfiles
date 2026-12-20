@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+
+# Show or hide Spark as a popup (OmniWM scratchpad 1), centered on the current screen.
+# Opens Spark when it has no window.
+#
+# Usage:
+#   spark-toggle
+
+set -euo pipefail
+
+spark_window() {
+	omniwmctl query windows --bundle-id com.readdle.SparkDesktop --fields frame,is-visible --format json |
+		jq -r ".result.payload.windows[0] // empty | $1"
+}
+
+center() {
+	local dx dy dw dh w h
+	read -r dx dy dw dh <<<"$(omniwmctl query displays --current --fields frame --format json |
+		jq -r '.result.payload.displays[0].frame | "\(.x|floor) \(.y|floor) \(.width|floor) \(.height|floor)"')"
+	read -r w h <<<"$(spark_window '.frame | "\(.width|floor) \(.height|floor)"')"
+	osascript -e "tell application \"System Events\" to tell process \"Spark Desktop\" to set position of window 1 to {$((dx + (dw - w) / 2)), $((dy + (dh - h) / 2))}" >/dev/null 2>&1 || true
+}
+
+visible=$(spark_window '.isVisible')
+if [ -z "$visible" ]; then
+	open -a "Spark Desktop"
+	exit 0
+fi
+
+omniwmctl command scratchpad toggle 1 >/dev/null
+if [ "$visible" = false ]; then
+	center
+fi

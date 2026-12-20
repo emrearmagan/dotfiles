@@ -3,7 +3,7 @@
 
 # Might want to run 'skhd --restart-service' after changes
 alt - return : $HOME/.config/scripts/popup shell
-alt - m : $HOME/.config/scripts/popup mail
+alt - m : $HOME/.config/skhd/spark-toggle
 alt - p : $HOME/.config/scripts/popup pass
 alt - t : $HOME/.config/scripts/popup tasks
 alt - n : $HOME/.config/scripts/popup notes

@@ -2,6 +2,11 @@
 local settings: OmniWMSettings = {
     appRules = {
         {
+            bundleId = "com.readdle.SparkDesktop",
+            id = "473496D1-4D40-4561-A545-11308AD86863",
+            scratchpad = 1,
+        },
+        {
             bundleId = "com.openai.codex",
             id = "425966DE-EED4-4207-B503-E95832BB4F8F",
             minHeight = 600,
