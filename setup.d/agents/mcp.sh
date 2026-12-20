@@ -8,8 +8,7 @@
 #   codex:  ~/.codex/config.toml
 # pi reads mcp.json directly. The others each want their own format, so they get generated configs.
 #
-# Usage:
-#   ./setup --tag mcp
+# Runs as part of ./setup --tag agents.
 #
 # Keep mcp.json portable: reference secrets as "${VAR}" ("Bearer ${VAR}" for Authorization).
 # pi's "!cmd" values only work in pi.
@@ -55,7 +54,7 @@ def codex:
 	| "", "[mcp_servers.\($n | tkey)]", (if .url then codex_http else codex_stdio end);
 
 def maki:
-	"# Generated from config/agents/mcp.json by setup.d/mcp.sh. Edit that file instead.",
+	"# Generated from config/agents/mcp.json by setup.d/agents/mcp.sh. Edit that file instead.",
 	(.mcpServers | to_entries[] | .key as $n | .value
 	| "", "[mcp.\($n | tkey)]",
 	  (if .url then "url = \(.url | tojson)", (if .headers then "headers = \(.headers | tval)" else empty end)

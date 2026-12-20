@@ -1,8 +1,8 @@
 /**
  * Status Bar Extension
  *
- * Replaces pi's footer with one full-width line: the context tokens, the
- * session cost and a context bar on the left, and the session name, the model
+ * Replaces pi's footer with one full-width line: the context tokens, a
+ * context bar and the session cost on the left, and the session name, the model
  * with its thinking level and the status texts other extensions set (such as
  * "yolo" from the permission system) on the right. The context bar turns
  * yellow from 50% and red from 80%.
@@ -15,7 +15,7 @@ import type { AssistantMessage } from "@earendil-works/pi-ai";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
 
-const BAR_WIDTH = 12;
+const BAR_WIDTH = 10;
 
 function fmtTokens(n: number): string {
   if (n < 1000) return `${n}`;
@@ -78,7 +78,7 @@ export default function (pi: ExtensionAPI) {
           );
           const context = `${bar} ${theme.fg(barColor, `${pct.toFixed(0)}%`)}`;
           const model = modelColor(`${ctx.model?.id ?? "no model"}${thinking}`);
-          const left = `${tokens}  ${theme.fg("dim", `$${cost.toFixed(2)}`)}  ${context}`;
+          const left = `${tokens} ${context}  ${theme.fg("dim", `$${cost.toFixed(2)}`)}`;
           const nameAndModel = sessionName
             ? theme.fg("dim", `${sessionName} - `) + model
             : model;

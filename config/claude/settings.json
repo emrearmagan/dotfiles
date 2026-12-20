@@ -1,9 +1,13 @@
 {
   "env": {
-    "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1"
+    "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1",
+    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
   },
   "permissions": {
     "deny": [
+      "Agent(Explore)",
       "Bash(env *)",
       "Bash(printenv *)",
       "Bash(rm -rf *)",
@@ -94,16 +98,12 @@
       }
     ]
   },
+  "statusLine": {
+    "type": "command",
+    "command": "$HOME/.claude/statusline.sh"
+  },
   "enabledPlugins": {
     "lua-lsp@claude-plugins-official": true
-  },
-  "extraKnownMarketplaces": {
-    "prismantis": {
-      "source": {
-        "source": "github",
-        "repo": "NahumLitvin/prismantis"
-      }
-    }
   },
   "feedbackDrafts": "off",
   "modelSettings": {
@@ -113,6 +113,6 @@
   },
   "pluginConfigs": {},
   "tui": "fullscreen",
-  "theme": "dark",
+  "theme": "custom:catppuccin-mocha",
   "skipAutoPermissionPrompt": true
 }

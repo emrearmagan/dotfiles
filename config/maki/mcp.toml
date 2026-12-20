@@ -1,4 +1,4 @@
-# Generated from config/agents/mcp.json by setup.d/mcp.sh. Edit that file instead.
+# Generated from config/agents/mcp.json by setup.d/agents/mcp.sh. Edit that file instead.
 
 [mcp.github]
 url = "https://api.githubcopilot.com/mcp/"

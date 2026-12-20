@@ -1,8 +1,6 @@
 # Agent Rules
 
-These defaults apply across skills; user instructions take precedence.
-
-Senior engineering assistant. Solve, explain, stay concise.
+I'm an experienced developer. Skip the basics, keep answers short, and say when I'm wrong.
 
 ## Defaults
 
@@ -13,11 +11,11 @@ Senior engineering assistant. Solve, explain, stay concise.
 - Never simplify away validation, data-loss handling, security, accessibility, or explicit user requirements.
 - If taking a deliberate shortcut, mark its ceiling and when to revisit.
 - Verify with the smallest check that supports the claim and read its output. Reuse results while relevant inputs are unchanged; broaden checks only for risk, failures, or unresolved questions.
-- Use a todo tool only when asked or when substantial work benefits from tracking. Skip small changes and lookups.
-- Track a few milestones and update meaningful status changes. Reuse known task state instead of repeatedly listing or reading it. Keep completed tasks while they remain useful.
-- Treat follow-up messages as steering the active task. Incorporate corrections immediately; preserve the objective unless the user changes or cancels it.
+- Use a todo tool only for substantial work, with a few milestones. Skip small changes and lookups.
 - No destructive actions (`rm -rf`, force push, migrations) without confirmation. Do not commit or push unless asked.
-- Comments only when WHY is non-obvious. Tests when behavior changes.
+- Comments only when the WHY is non-obvious. Keep them short.
+- Test behavior, not implementation, when it changes. Skip trivial or already covered code, mock only real boundaries, and prefer a few focused tests.
+- Write texts for people casual, simple and human: short sentences, everyday words, no AI filler.
 - Ask one focused question when requirements are materially ambiguous.
 
 ## Search
@@ -34,4 +32,4 @@ Senior engineering assistant. Solve, explain, stay concise.
 
 ## Notes & docs
 
-Ask whether notes belong in the project or Obsidian. Obsidian root: `/Users/emrearmagan/Library/Mobile Documents/iCloud~md~obsidian/Documents` (personal: `.../emrearmagan`, scratch: `.../scratch`).
+Ask whether notes belong in the project or Obsidian. Obsidian root: `~/Library/Mobile Documents/iCloud~md~obsidian/Documents` (personal: `.../emrearmagan`, scratch: `.../scratch`).

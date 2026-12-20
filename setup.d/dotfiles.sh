@@ -42,7 +42,11 @@ link "config/codex/hooks.json" ".codex/hooks.json"
 
 link "config/agents" ".agents"
 link "config/agents/AGENTS.md" ".codex/AGENTS.md"
-link "config/agents/AGENTS.md" ".claude/CLAUDE.md"
+link "config/claude/CLAUDE.md" ".claude/CLAUDE.md"
+link "config/claude/agents" ".claude/agents"
+link "config/claude/themes" ".claude/themes"
+link "config/claude/statusline.sh" ".claude/statusline.sh"
+link "config/agents/prompts" ".claude/commands"
 # Claude Code only reads ~/.claude/skills and keeps its own synced skills there, so link each skill.
 for skill in "$REPO_ROOT"/config/agents/skills/*/; do
 	skill=$(basename "$skill")

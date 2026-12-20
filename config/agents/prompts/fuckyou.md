@@ -27,7 +27,7 @@ If `$ARGUMENTS` is provided, target that skill directly. Otherwise:
 
 List all skills:
 `find ~/dotfiles -path '*/skills/*/SKILL.md' -o -path '*/commands/*.md' 2>/dev/null`
-`find ~/.pi/agent -name 'SKILL.md' -o -path '*/prompts/*.md' 2>/dev/null`
+`find ~/.agents -name 'SKILL.md' -o -path '*/prompts/*.md' 2>/dev/null`
 Read `AGENTS.md` (and any nested `AGENTS.md` under `~/dotfiles`) to understand which skill _should_ have covered the friction.
 Read the frontmatter `description:` of each candidate skill. Score each against the friction (which `description:` mentions the topic, tool, or behavior that went wrong?).
 Rank the top 3 candidates. Present them with a one-line justification each.

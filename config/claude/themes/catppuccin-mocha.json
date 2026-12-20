@@ -1,0 +1,31 @@
+{
+  "name": "Catppuccin Mocha",
+  "base": "dark",
+  "overrides": {
+    "claude": "#cba6f7",
+    "text": "#cdd6f4",
+    "inverseText": "#1e1e2e",
+    "inactive": "#7f849c",
+    "subtle": "#45475a",
+    "suggestion": "#89b4fa",
+    "permission": "#f2cdcd",
+    "remember": "#b4befe",
+    "success": "#a6e3a1",
+    "error": "#f38ba8",
+    "warning": "#f9e2af",
+    "merged": "#cba6f7",
+    "promptBorder": "#45475a",
+    "planMode": "#94e2d5",
+    "autoAccept": "#fab387",
+    "bashBorder": "#a6e3a1",
+    "ide": "#89b4fa",
+    "fastMode": "#89dceb",
+    "diffAdded": "#364143",
+    "diffRemoved": "#443244",
+    "diffAddedDimmed": "#2c323a",
+    "diffRemovedDimmed": "#33293a",
+    "diffAddedWord": "#4e6356",
+    "diffRemovedWord": "#694459",
+    "userMessageBackground": "#313244"
+  }
+}

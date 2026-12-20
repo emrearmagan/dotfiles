@@ -1,11 +1,13 @@
 ---
+# Generated from config/agents/agents/researcher.md by setup.d/agents/subagents.sh. Edit that file instead.
 name: researcher
 display_name: Researcher (gpt-5.6-terra)
 description: Multi-step external research with citations. Use for multi-source questions, comparisons, recommendations, or trade-offs that need deeper evidence than `explore`.
 model: openai/gpt-5.6-terra
 thinking: medium
-tools: read, grep, websearch, webfetch
 run_in_background: true
+max_turns: 8
+tools: read, grep, websearch, webfetch
 ---
 
 # Researcher

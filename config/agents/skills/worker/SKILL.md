@@ -17,7 +17,7 @@ Take the request through implementation, checks, and a short report. Follow `AGE
 - Search likely paths first. Widen the search only to answer something still unclear.
 - Prefer existing helpers, native features, and simple local changes. Add a dependency or abstraction only when simpler options fall short.
 - Write a few steps for substantial work. Include paths, expected results, and checks where useful; skip a written plan for a straightforward edit.
-- Use `todo` when asked or when tracking a few milestones will help you finish the work.
+- Use a todo tool when asked or when tracking a few milestones will help you finish the work.
 - Delegate only when useful under `AGENTS.md`. Give each agent a clear question or set of files, enough context, and the result you need back.
 
 ## 2. Implement

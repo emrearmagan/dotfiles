@@ -2,7 +2,7 @@
 
 My own extensions for [pi](https://pi.dev).
 
-- **status-bar.ts**: a one-line footer with the context tokens, session cost and a context bar on the left, and the session name, model with its thinking level and statuses like `yolo` on the right.
+- **status-bar.ts**: a one-line footer with the context tokens, a context bar and the session cost on the left, and the session name, model with its thinking level and statuses like `yolo` on the right.
 - **tool-display.ts**: shows read, write, edit, grep, find, ls, bash, codemode, clipboard and Atlas note calls as one short line with a small preview of the result. Ctrl+O shows pi's full output, including diffs.
 - **background.ts**: lets pi run long commands like builds, test suites and dev servers in the background and wakes it when they finish. Regular bash commands time out after 2 minutes.
 - **enter-followup.ts**: queues prompts you send while pi is working and shows them above the editor.

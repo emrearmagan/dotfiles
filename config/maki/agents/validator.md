@@ -1,9 +1,11 @@
 ---
+# Generated from config/agents/agents/validator.md by setup.d/agents/subagents.sh. Edit that file instead.
 name: validator
 display_name: Validator (gpt-5.6-luna)
 description: Run focused tests, builds, and linters to verify completed work. Never edits source.
 model: openai/gpt-6-luna
 thinking: low
+max_turns: 8
 tools: read, bash, grep, glob, list
 ---
 

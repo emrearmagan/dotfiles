@@ -20,7 +20,7 @@ cd ~/.dotfiles
 ./setup --tag brew     # Install everything from the Brewfile
 ./setup --tag fonts    # Install the fonts
 ./setup --tag macos    # macOS settings, OmniWM and the bar
-./setup --tag mcp      # Sync MCP servers to all agents
+./setup --tag agents   # Sync MCP servers and subagents to all agents
 ./setup --tag xcode    # Optional Xcode development tools
 ```
 
