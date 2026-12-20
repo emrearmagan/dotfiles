@@ -33,7 +33,7 @@ function M.new()
 	return setmetatable({}, { __index = M })
 end
 
-function M:is_available()
+function M:enabled()
 	return vim.bo.buftype == "" and vim.tbl_contains(ENABLED_FILETYPES, vim.bo.filetype)
 end
 
@@ -41,28 +41,30 @@ function M:get_trigger_characters()
 	return { "@" }
 end
 
-function M:get_keyword_pattern()
-	return [[@[\w./_-]*]]
-end
-
-function M:complete(_, callback)
-	local root = buffer_root()
+function M:get_completions(ctx, callback)
+	-- The @mention before the cursor, which the chosen file replaces.
+	local start = ctx.line:sub(1, ctx.cursor[2]):match("()@[%w./_-]*$")
+	local root = start and buffer_root()
 	if not root then
-		callback({ items = {}, isIncomplete = false })
+		callback({ items = {}, is_incomplete_backward = false, is_incomplete_forward = false })
 		return
 	end
 
-	local files = list_files(root)
+	local range = {
+		start = { line = ctx.cursor[1] - 1, character = start - 1 },
+		["end"] = { line = ctx.cursor[1] - 1, character = ctx.cursor[2] },
+	}
 	local items = {}
-	for _, abs in ipairs(files) do
-		local rel = abs:gsub("^" .. vim.pesc(root) .. "/?", "")
+	for _, abs in ipairs(list_files(root)) do
+		local mention = "@" .. abs:gsub("^" .. vim.pesc(root) .. "/?", "")
 		table.insert(items, {
-			label = "@" .. rel,
-			insertText = "@" .. rel,
-			kind = 17, -- CompletionItemKind.File
+			label = mention,
+			filterText = mention,
+			kind = require("blink.cmp.types").CompletionItemKind.File,
+			textEdit = { newText = mention, range = range },
 		})
 	end
-	callback({ items = items, isIncomplete = false })
+	callback({ items = items, is_incomplete_backward = false, is_incomplete_forward = false })
 end
 
 return M

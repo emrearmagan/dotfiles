@@ -18,6 +18,7 @@ return {
 				neotree = true,
 				flash = true,
 				cmp = true,
+				blink_cmp = { style = "bordered" },
 				dap = true,
 				dap_ui = true,
 				lsp_trouble = true,
@@ -110,6 +111,9 @@ return {
 						fg = colors.surface0,
 						bg = colors.mantle,
 					},
+					BlinkCmpMenuBorder = { link = "PmenuBorder" },
+					BlinkCmpDocBorder = { link = "PmenuBorder" },
+					BlinkCmpSignatureHelpBorder = { link = "PmenuBorder" },
 
 					PmenuSbar = {
 						bg = colors.mantle,

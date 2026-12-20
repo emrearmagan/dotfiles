@@ -14,7 +14,10 @@ return {
 				show_hints = true,
 			},
 			picker = "auto",
-			listed_buffer = false,
+		},
+		buffer = {
+			listed = false,
+			notes = true,
 		},
 		keymaps = {
 			pulls = {
