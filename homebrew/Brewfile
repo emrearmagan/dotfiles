@@ -37,6 +37,7 @@ brew "nmap"                 # network scanner
 brew "doggo"                # modern dig (DNS lookups)
 brew "curl"                 # http client
 brew "wget"                 # file downloader
+brew "mas"                  # mac app store cli
 
 # Data & Text Processing
 brew "jq"                   # json processor
@@ -150,6 +151,9 @@ cask "claude-code"          # ai assistant
 cask "codex"                # ai code cli
 cask "chatgpt"              # ai assistant desktop app
 cask "momenbasel/tap/puremac"
+
+# Mac App Store (needs the App Store signed in)
+mas "Vimlike", id: 1584519802 # vim keybindings for safari
 
 # Fonts
 cask "font-jetbrains-mono-nerd-font" # terminal font
