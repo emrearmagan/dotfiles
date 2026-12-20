@@ -2,12 +2,12 @@
  * Atlas Notes Extension
  *
  * Provides tools that let the LLM list, add, update and delete private Atlas
- * review notes on pull request diffs through the `atlas-notes` CLI. A note can
- * be an issue, suggestion, note or praise and is shown on its file, or next to
- * its lines, in Atlas.
+ * review notes through the `atlas-notes` CLI, on a pull request or on a branch before there is one. A note can be an issue, suggestion, note or praise and
+ * is shown on its file, or next to its lines, in Atlas.
  *
  * Usage:
  *   Ask the LLM: "review this PR and leave Atlas notes on anything risky"
+ *   Ask the LLM: "review my branch and leave Atlas notes before I open the PR"
  *
  * Requires:
  *   atlas-notes on PATH
@@ -28,12 +28,35 @@ type RunResult = {
   stderr: string;
 };
 
+type Target = { target?: string; branch?: string };
+
 const NOTE_TYPE = Type.Union([
   Type.Literal("issue"),
   Type.Literal("suggestion"),
   Type.Literal("note"),
   Type.Literal("praise"),
 ]);
+
+const TARGET = Type.Optional(
+  Type.String({
+    minLength: 1,
+    description:
+      "Pull request URL or canonical Atlas target. Use this or branch.",
+  }),
+);
+
+const BRANCH = Type.Optional(
+  Type.String({
+    minLength: 1,
+    description:
+      "Branch of the repository pi runs in, for notes before there is a pull request. Use this or target.",
+  }),
+);
+
+const ID = Type.String({
+  minLength: 1,
+  description: "Note id from atlas_notes_list.",
+});
 
 function runAtlasNotes(
   args: string[],
@@ -72,6 +95,11 @@ function output(
   };
 }
 
+function targetArgs({ target, branch }: Target): string[] {
+  if (branch) return ["--branch", branch];
+  return target ? ["--target", target] : [];
+}
+
 async function execute(
   args: string[],
   signal?: AbortSignal,
@@ -101,35 +129,25 @@ export default function atlasNotesExtension(pi: ExtensionAPI): void {
     name: "atlas_notes_list",
     label: "Atlas Notes List",
     description:
-      "List local Atlas review notes, optionally limited to one pull request.",
-    parameters: Type.Object({
-      target: Type.Optional(
-        Type.String({
-          minLength: 1,
-          description: "Pull request URL or canonical Atlas target.",
-        }),
-      ),
-    }),
+      "List local Atlas review notes, optionally limited to one pull request or branch.",
+    parameters: Type.Object({ target: TARGET, branch: BRANCH }),
     async execute(_toolCallId, params, signal) {
-      const { target } = params as { target?: string };
-      const args = ["list"];
-      if (target) args.push("--target", target);
-      return execute(args, signal);
+      return execute(["list", ...targetArgs(params as Target)], signal);
     },
   });
 
   pi.registerTool({
     name: "atlas_notes_add",
     label: "Atlas Notes Add",
-    description: "Add a private Atlas note to a pull request diff.",
+    description:
+      "Add a private Atlas note to the diff of a pull request or branch.",
     parameters: Type.Object({
-      target: Type.String({
-        minLength: 1,
-        description: "Pull request URL or canonical Atlas target.",
-      }),
+      target: TARGET,
+      branch: BRANCH,
       commit: Type.String({
         minLength: 1,
-        description: "Pull request head commit SHA the note refers to.",
+        description:
+          "Commit the note's lines refer to: the pull request head, or HEAD for a branch. For lines that are not committed yet, use the output of `git stash create`.",
       }),
       file: Type.String({
         minLength: 1,
@@ -162,8 +180,7 @@ export default function atlasNotesExtension(pi: ExtensionAPI): void {
       type: Type.Optional(NOTE_TYPE),
     }),
     async execute(_toolCallId, params, signal) {
-      const note = params as {
-        target: string;
+      const note = params as Target & {
         commit: string;
         file: string;
         start_line?: number;
@@ -174,8 +191,7 @@ export default function atlasNotesExtension(pi: ExtensionAPI): void {
       };
       const args = [
         "add",
-        "--target",
-        note.target,
+        ...targetArgs(note),
         "--commit",
         note.commit,
         "--file",
@@ -199,14 +215,9 @@ export default function atlasNotesExtension(pi: ExtensionAPI): void {
     description:
       "Change the body, type, or resolved state of an Atlas note. Its file and lines cannot change.",
     parameters: Type.Object({
-      target: Type.String({
-        minLength: 1,
-        description: "Pull request URL or canonical Atlas target.",
-      }),
-      id: Type.String({
-        minLength: 1,
-        description: "Note id from atlas_notes_list.",
-      }),
+      target: TARGET,
+      branch: BRANCH,
+      id: ID,
       body: Type.Optional(
         Type.String({ minLength: 1, description: "New note body." }),
       ),
@@ -216,14 +227,13 @@ export default function atlasNotesExtension(pi: ExtensionAPI): void {
       ),
     }),
     async execute(_toolCallId, params, signal) {
-      const note = params as {
-        target: string;
+      const note = params as Target & {
         id: string;
         body?: string;
         type?: string;
         resolved?: boolean;
       };
-      const args = ["update", "--target", note.target, "--id", note.id];
+      const args = ["update", ...targetArgs(note), "--id", note.id];
       if (note.body !== undefined) args.push("--body", note.body);
       if (note.type) args.push("--type", note.type);
       if (note.resolved !== undefined)
@@ -236,19 +246,10 @@ export default function atlasNotesExtension(pi: ExtensionAPI): void {
     name: "atlas_notes_delete",
     label: "Atlas Notes Delete",
     description: "Delete an Atlas note.",
-    parameters: Type.Object({
-      target: Type.String({
-        minLength: 1,
-        description: "Pull request URL or canonical Atlas target.",
-      }),
-      id: Type.String({
-        minLength: 1,
-        description: "Note id from atlas_notes_list.",
-      }),
-    }),
+    parameters: Type.Object({ target: TARGET, branch: BRANCH, id: ID }),
     async execute(_toolCallId, params, signal) {
-      const { target, id } = params as { target: string; id: string };
-      return execute(["delete", "--target", target, "--id", id], signal);
+      const note = params as Target & { id: string };
+      return execute(["delete", ...targetArgs(note), "--id", note.id], signal);
     },
   });
 }

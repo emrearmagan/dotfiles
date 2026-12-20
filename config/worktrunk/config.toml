@@ -1,7 +1,22 @@
 worktree-path = "{{ repo_path }}/../worktrees/{{ repo }}/{{ branch | sanitize }}"
 
-# `wt review` is not an alias: it is config/system/scripts/wt-review.
 [aliases]
+review = "wt-review {{ args }}"
+# Remove extra worktrees, keeping branches and uncommitted changes.
+clear = '''
+set -eu
+listing=$(wt list --format=json)
+printf '%s' "$listing" | jq -e 'any(.items[]; .worktree.main and .worktree.current)' >/dev/null || {
+  echo 'Run wt clear from the main checkout.' >&2; exit 1
+}
+paths=$(printf '%s' "$listing" | jq '[.items[] | select(.worktree.main == false) | .worktree.path]')
+[ "$paths" != '[]' ] || { echo 'No extra worktrees to remove.'; exit 0; }
+printf '%s' "$paths" | jq -r '.[]'
+printf 'Remove these worktrees, keeping branches? [y/N] '
+read -r answer || exit 0
+case "$answer" in y|Y) ;; *) exit 0 ;; esac
+printf '%s' "$paths" | jq -j '.[] + "\u0000"' | xargs -0 wt remove --foreground --no-delete-branch
+'''
 # wt open <branch> [--create]
 # Fetch, create or reuse the worktree and give it a window in the current tmux session.
 # {% raw %} defers the window name to `wt switch`, so it uses the target branch.

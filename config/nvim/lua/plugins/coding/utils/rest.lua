@@ -7,6 +7,8 @@ return {
 			"nvim-treesitter/nvim-treesitter",
 		},
 		init = function()
+			vim.g.rest_nvim = { request = { skip_ssl_verification = true } }
+
 			vim.api.nvim_create_autocmd("FileType", {
 				pattern = "json",
 				callback = function(event)
