@@ -49,6 +49,16 @@
           }
         ]
       }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.config/scripts/agent-status-hook --event SessionEnd --provider codex"
+          }
+        ]
+      }
     ]
   }
 }
