@@ -1,4 +1,3 @@
-tap "abue-ammar/tinycast", trusted: true
 tap "buo/cask-upgrade", trusted: true
 tap "FelixKratz/formulae", trusted: true    # for sketchybar
 # tap "nikitabobko/tap", trusted: true # for aerospace

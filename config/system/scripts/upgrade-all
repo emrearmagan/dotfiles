@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
 # Run upgrade jobs in parallel with one spinner per job.
+# New job: add a line to JOBS. To list what it updated, add a case in changes().
 
 set -u
 
 # name : label shown while running : command
 JOBS=(
-	"brew:Brewing fresh packages:brew update && brew upgrade --formula --yes && brew cleanup"
+	"brew:Brewing fresh packages:brew update && brew upgrade --yes && brew cleanup"
 	"tmux:Tightening tmux plugins:~/.tmux/plugins/tpm/bin/update_plugins all"
 	"pi:Baking fresh pi:pi update --extensions"
+	"nvim:Waking up lazy plugins:nvim --headless '+Lazy! sync' +qa"
+	"mas:Raiding the App Store:sudo mas upgrade"
 )
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -18,9 +21,20 @@ GREEN=$'\033[32m'
 RED=$'\033[31m'
 DIM=$'\033[2m'
 RESET=$'\033[0m'
+ESC=$'\033'
+
+# brew can need sudo but runs in the background, so ask once up front.
+sudo -v || exit 1
+while true; do sudo -n true; sleep 50; done 2>/dev/null &
+sudo_keepalive=$!
+disown
 
 tmpdir=$(mktemp -d)
-trap 'tput cnorm; rm -rf "$tmpdir"' EXIT
+trap 'kill "$sudo_keepalive" 2>/dev/null; tput cnorm; rm -rf "$tmpdir"' EXIT
+
+# Snapshot so the nvim job can show which plugins moved.
+lazy_lock="$HOME/.config/nvim/lazy-lock.json"
+cp "$lazy_lock" "$tmpdir/lazy-lock.json" 2>/dev/null
 
 declare -a names labels pids states
 for entry in "${JOBS[@]}"; do
@@ -38,24 +52,49 @@ done
 
 n=${#names[@]}
 
+line() {
+	local i=$1 frame_idx=$2 icon trail
+	case "${states[$i]}" in
+	running)
+		icon="${DIM}${FRAME[$frame_idx]}${RESET}"
+		trail="..."
+		;;
+	ok)
+		icon="${GREEN}✔${RESET}"
+		trail=""
+		;;
+	fail)
+		icon="${RED}✖${RESET}"
+		trail=""
+		;;
+	esac
+	printf '\r\033[K[ %s ] %s%s\n' "$icon" "${labels[$i]}" "$trail"
+}
+
 draw() {
-	local frame_idx=$1
 	for i in $(seq 0 $((n - 1))); do
-		case "${states[$i]}" in
-		running)
-			icon="${DIM}${FRAME[$frame_idx]}${RESET}"
-			trail="..."
-			;;
-		ok)
-			icon="${GREEN}✔${RESET}"
-			trail=""
-			;;
-		fail)
-			icon="${RED}✖${RESET}"
-			trail=""
-			;;
-		esac
-		printf '\r\033[K[ %s ] %s%s\n' "$icon" "${labels[$i]}" "$trail"
+		line "$i" "$1"
+	done
+}
+
+# What a job updated, one line each.
+changes() {
+	local log="$tmpdir/$1.log"
+	case "$1" in
+	brew) awk 'NF == 4 && $3 == "->" && !seen[$0]++ {printf "%-16s %s -> %s\n", $1, $2, $4}' "$log" ;;
+	mas) sed -n "s/$ESC\[[0-9;]*m//g; s/^==> Updated //p" "$log" ;;
+	nvim)
+		jq -rn --slurpfile old "$tmpdir/lazy-lock.json" --slurpfile new "$lazy_lock" '
+			$new[0] | to_entries[] | (.key) as $name | ($old[0][$name].commit // "new") as $was
+			| select($was != .value.commit) | "\($name)\t\($was[0:7]) -> \(.value.commit[0:7])"' 2>/dev/null |
+			awk -F'\t' '{printf "%-16s %s\n", $1, $2}'
+		;;
+	esac
+}
+
+indent() {
+	while IFS= read -r detail; do
+		printf '\033[K      %s\n' "$detail"
 	done
 }
 
@@ -86,13 +125,16 @@ done
 
 tput cnorm
 
+# Redraw once more with what each job changed, or its log if it failed, shifted under it.
+printf '\033[%dA' "$n"
 failed=0
 for i in $(seq 0 $((n - 1))); do
+	line "$i" 0
 	if [[ "${states[$i]}" == "fail" ]]; then
 		failed=1
-		echo
-		echo "--- ${names[$i]} failed ---"
-		cat "$tmpdir/${names[$i]}.log"
+		indent <"$tmpdir/${names[$i]}.log"
+	else
+		changes "${names[$i]}" | indent
 	fi
 done
 

@@ -29,4 +29,4 @@ skhd --start-service
 # Set the wallpaper on every desktop.
 osascript -e "tell application \"System Events\" to tell every desktop to set picture to \"$REPO_ROOT/config/wallpaper/forest.png\""
 
-defaults write mo.com.sleeplessmind.kindaVim appsToIgnore -string '["com.tinycast.app","net.kovidgoyal.kitty","com.mitchellh.ghostty","com.github.wez.wezterm","com.googlecode.iterm2","com.raycast-x.macos","net.kovidgoyal.kitty-quick-access"]'
+defaults write mo.com.sleeplessmind.kindaVim appsToIgnore -string '["com.abueammar.tinycast","net.kovidgoyal.kitty","com.mitchellh.ghostty","com.github.wez.wezterm","com.googlecode.iterm2","com.raycast-x.macos","net.kovidgoyal.kitty-quick-access"]'
