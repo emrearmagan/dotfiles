@@ -186,6 +186,13 @@ return {
 				documentation = { auto_show = true, window = { border = "rounded" } },
 			},
 
+			cmdline = {
+				completion = {
+					list = { selection = { preselect = false } },
+					menu = { auto_show = true, draw = { columns = { { "label" } } } },
+				},
+			},
+
 			-- sources for autocompletion
 			sources = {
 				default = { "lazydev", "lsp", "snippets", "dadbod", "path", "filemention" },
