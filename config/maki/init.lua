@@ -19,7 +19,7 @@ maki.setup({
 		},
 	},
 	provider = {
-		default_model = "openai/gpt-6-astra",
+		default_model = "openai/gpt-6.3-astra",
 		allowed_models = { "openai/*", "copilot/*", "ollama/*" },
 		excluded_models = { "*/*-preview", "*-image", "*-tts", "*-transcribe" },
 	},

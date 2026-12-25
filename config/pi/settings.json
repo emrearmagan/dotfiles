@@ -1,6 +1,6 @@
 {
   "defaultProvider": "openai",
-  "defaultModel": "gpt-6-astra",
+  "defaultModel": "gpt-6.3-astra",
   "defaultThinkingLevel": "medium",
   "hideThinkingBlock": false,
   "thinkingBudgets": {

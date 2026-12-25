@@ -28,7 +28,7 @@
 set -euo pipefail
 
 session=reviews
-model=openai/gpt-6-astra
+model=openai/gpt-6.3-astra
 
 usage() {
 	printf 'Usage: wt review <branch> [<repo-path...>] [--base=<branch>] [--target=<pull-request-url>] [--attach]\n'

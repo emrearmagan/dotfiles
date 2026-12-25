@@ -1,8 +1,8 @@
 ---
 name: code-review
-display_name: Code Review (gpt-5.6-sol)
+display_name: Code Review (gpt-6.3-astra)
 description: Review code, diffs, or PRs for real implementation defects with file:line evidence. Never edits source; may add private Atlas notes.
-model: openai/gpt-6-sol
+model: openai/gpt-6.3-astra
 thinking: high
 run_in_background: true
 max_turns: 10
