@@ -11,6 +11,12 @@
       "headers": {
         "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}"
       }
+    },
+    "victorialogs": {
+      "command": "mcp-victorialogs",
+      "env": {
+        "VL_INSTANCE_ENTRYPOINT": "${VL_INSTANCE_ENTRYPOINT}"
+      }
     }
   }
 }

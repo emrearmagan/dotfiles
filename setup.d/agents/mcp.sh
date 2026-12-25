@@ -12,6 +12,7 @@
 #
 # Keep mcp.json portable: reference secrets as "${VAR}" ("Bearer ${VAR}" for Authorization).
 # pi's "!cmd" values only work in pi.
+# Per server: "enabled": false, and "oauth": {clientId, callbackPort, callbackUrl} for HTTP servers.
 
 MCP_SOURCE="$REPO_ROOT/config/agents/mcp.json"
 # Names synced last run, so servers deleted from mcp.json get removed from Claude and Codex too.
@@ -24,6 +25,39 @@ def tval:
 	elif type == "object" then "{ " + (to_entries | map("\(.key | tkey) = \(.value | tojson)") | join(", ")) + " }"
 	else tojson end;
 def envref: (capture("^\\$\\{(?<v>[A-Za-z_][A-Za-z0-9_]*)\\}$") | .v) // null;
+
+def callback:
+	capture("^http://(?<host>localhost|127\\.0\\.0\\.1|\\[::1\\])(?::(?<port>[0-9]+))?(?<path>/[^?#[:space:]]*)?$")
+		// error("expected an HTTP loopback callback URL")
+	| .path //= "/";
+
+def normalize_oauth:
+	if type != "object" then error("oauth must be an object") end
+	| (keys - ["clientId", "callbackPort", "callbackUrl"]) as $extra
+	| if $extra != [] then error("unsupported OAuth fields: \($extra | join(", "))") end
+	| if has("clientId") and (.clientId | type != "string" or . == "") then error("invalid clientId") end
+	| if has("callbackUrl") then
+		(.callbackUrl | callback) as $url
+		| if $url.port then
+			if has("callbackPort") and .callbackPort != ($url.port | tonumber) then error("callback port mismatch") end
+			| .callbackPort = ($url.port | tonumber)
+		  elif has("callbackPort") then .callbackUrl = "http://\($url.host):\(.callbackPort)\($url.path)"
+		  end
+	  end
+	| if has("callbackPort") and (.callbackPort | type != "number" or . < 1 or . > 65535 or . != floor) then
+		error("invalid callbackPort")
+	  end;
+
+def normalize:
+	.mcpServers |= with_entries(.key as $name | .value |= (
+		if has("enabled") and (.enabled | type) != "boolean" then error("\($name): invalid enabled flag") end
+		| if has("oauth") then
+			if (.url | type) != "string" then error("\($name): OAuth requires HTTP") end
+			| .oauth |= (try normalize_oauth catch error("\($name): \(.)"))
+		  end));
+
+def oauth_fields:
+	.oauth | with_entries(.key |= ({clientId: "client_id", callbackPort: "callback_port", callbackUrl: "callback_url"}[.]));
 
 def codex_http:
 	((.headers // {}) | to_entries) as $all
@@ -51,50 +85,86 @@ def codex_stdio:
 
 def codex:
 	.mcpServers | to_entries[] | .key as $n | .value
-	| "", "[mcp_servers.\($n | tkey)]", (if .url then codex_http else codex_stdio end);
+	| "", "[mcp_servers.\($n | tkey)]",
+	  (if has("enabled") then "enabled = \(.enabled)" else empty end),
+	  (if .url then codex_http else codex_stdio end),
+	  (if .oauth then "oauth = \(oauth_fields | tval)" else empty end);
+
+def maki_oauth:
+	oauth_fields
+	| if .callback_url then
+		(.callback_url | callback) as $url
+		| del(.callback_url) + {callback_hostname: $url.host, callback_path: $url.path}
+	  end;
 
 def maki:
 	"# Generated from config/agents/mcp.json by setup.d/agents/mcp.sh. Edit that file instead.",
 	(.mcpServers | to_entries[] | .key as $n | .value
 	| "", "[mcp.\($n | tkey)]",
+	  (if has("enabled") then "enabled = \(.enabled)" else empty end),
+	  (if .oauth then "oauth = \(maki_oauth | tval)" else empty end),
 	  (if .url then "url = \(.url | tojson)", (if .headers then "headers = \(.headers | tval)" else empty end)
 	  else "command = \([.command] + (.args // []) | tval)", (if .env then "environment = \(.env | tval)" else empty end)
 	  end));
 
-def cursor:
-	{mcpServers: (.mcpServers | map_values(del(.type) | walk(
-		if type == "string" then gsub("\\$\\{(?<v>[A-Za-z_][A-Za-z0-9_]*)\\}"; "${env:\(.v)}") else . end)))};
+# Claude and Cursor have no enabled flag and take no callback URL.
+def portable:
+	.mcpServers
+	| with_entries(select(.value.enabled != false))
+	| map_values(
+		with_entries(select(.key | IN("type", "url", "headers", "command", "args", "env", "oauth")))
+		| if .oauth then .oauth |= del(.callbackUrl) end);
 
-def claude($n): .mcpServers[$n] | if .url and (.type | not) then .type = "http" else . end;
+def cursor:
+	{mcpServers: (portable | map_values(del(.type)) | walk(
+		if type == "string" then gsub("\\$\\{(?<v>[A-Za-z_][A-Za-z0-9_]*)\\}"; "${env:\(.v)}") else . end))};
+
+def claude:
+	portable | map_values(.type //= (if .url then "http" else "stdio" end));
 '
 
 mcp_done() {
 	printf '[ %s ] %s\n' "$(colorize green '✔')" "$1"
 }
 
+mcp_warn() {
+	printf 'Warning: %s\n' "$1" >&2
+}
+
 jq -e '[.. | strings | select(startswith("!"))] == []' "$MCP_SOURCE" >/dev/null ||
 	fail "mcp.json uses a pi-only \"!cmd\" value; use \"\${VAR}\" instead"
 
-mcp_servers=$(jq -r '.mcpServers | keys[]' "$MCP_SOURCE")
+# Convert everything first, so a bad mcp.json stops before any agent config is written.
+mcp_config=$(jq "$MCP_JQ normalize" "$MCP_SOURCE") || fail "mcp.json cannot be converted safely"
+mcp_maki=$(jq -r "$MCP_JQ maki" <<<"$mcp_config")
+mcp_codex=$(jq -r "$MCP_JQ codex" <<<"$mcp_config")
+mcp_cursor=$(jq "$MCP_JQ cursor" <<<"$mcp_config")
+mcp_claude=$(jq "$MCP_JQ claude" <<<"$mcp_config")
+
+mcp_servers=$(jq -r '.mcpServers | keys[]' <<<"$mcp_config")
 mcp_stale=$(printf '%s\n%s\n' "$(cat "$MCP_STATE" 2>/dev/null || true)" "$mcp_servers" | sort -u)
 
-mcp_maki=$(jq -r "$MCP_JQ maki" "$MCP_SOURCE")
-mcp_codex=$(jq -r "$MCP_JQ codex" "$MCP_SOURCE")
 printf '%s\n' "$mcp_maki" >"$REPO_ROOT/config/maki/mcp.toml"
 mcp_done "maki: config/maki/mcp.toml"
 
 if [[ -d "$HOME/.cursor" ]]; then
-	jq "$MCP_JQ cursor" "$MCP_SOURCE" >"$HOME/.cursor/mcp.json"
+	if jq -e '.mcpServers | any(.oauth)' <<<"$mcp_cursor" >/dev/null; then
+		mcp_warn "Cursor static-client OAuth fields are unverified; confirm its login and registered redirect URI separately."
+	fi
+	printf '%s\n' "$mcp_cursor" >"$HOME/.cursor/mcp.json"
 	mcp_done "cursor: ~/.cursor/mcp.json"
 fi
 
 if command -v claude >/dev/null; then
+	if jq -e '.mcpServers | any(.enabled != false and .oauth.callbackUrl)' <<<"$mcp_config" >/dev/null; then
+		mcp_warn "Claude uses its own callback host and path; only the port is configurable."
+	fi
 	for mcp_name in $mcp_stale; do
 		claude mcp remove -s user "$mcp_name" >/dev/null 2>&1 || true
 	done
-	for mcp_name in $mcp_servers; do
-		claude mcp add-json -s user "$mcp_name" "$(jq -c --arg n "$mcp_name" "$MCP_JQ claude(\$n)" "$MCP_SOURCE")" >/dev/null
-	done
+	while IFS=$'\t' read -r mcp_name mcp_json; do
+		claude mcp add-json -s user "$mcp_name" "$mcp_json" >/dev/null
+	done < <(jq -r 'to_entries[] | "\(.key)\t\(.value | tojson)"' <<<"$mcp_claude")
 	mcp_done "claude: ~/.claude.json"
 fi
 

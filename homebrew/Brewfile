@@ -120,6 +120,14 @@ brew "koekeishiya/formulae/skhd" # hotkeys that run commands
 brew "mole"                    # mac cleaner
 
 # ───────────────────────────────
+# Go Packages
+# ───────────────────────────────
+go "github.com/VictoriaMetrics/mcp-victorialogs/cmd/mcp-victorialogs" # victorialogs mcp
+go "gotest.tools/gotestsum"     # go test runner, used by neotest
+go "github.com/dim13/otpauth"   # otp migration export
+go "github.com/vyrx-dev/toofan"  # typing practice tui
+
+# ───────────────────────────────
 # Applications (Casks)
 # ───────────────────────────────
 cask "wezterm@nightly"      # gpu terminal
