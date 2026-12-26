@@ -2,6 +2,37 @@ if vim.env.ATLAS_DEV == "1" then
 	return dofile(vim.fn.expand("~/development/nvim/atlas/atlas.dev/atlas-dev.lua"))
 end
 
+local function repo_paths(roots)
+	local paths = {}
+	local function is_repo(dir)
+		return vim.fn.isdirectory(dir .. "/.git") == 1
+	end
+	local function add(dir)
+		local config = table.concat(vim.fn.readfile(dir .. "/.git/config"), "\n")
+		local url = config:match('%[remote "origin"%][^%[]-url%s*=%s*(%S+)')
+		local repo = url and (url:match("^%a[%w+.-]*://[^/]+/(.+)$") or url:match("^[^/:]+:(.+)$"))
+		if repo then
+			paths[repo:gsub("%.git$", "")] = dir
+		end
+	end
+	for _, root in ipairs(roots) do
+		root = vim.fn.expand(root)
+		if is_repo(root) then
+			add(root)
+		else
+			local function skip(dir)
+				return not is_repo(root .. "/" .. dir)
+			end
+			for name, kind in vim.fs.dir(root, { depth = 5, skip = skip }) do
+				if kind == "directory" and is_repo(root .. "/" .. name) then
+					add(root .. "/" .. name)
+				end
+			end
+		end
+	end
+	return paths
+end
+
 return {
 	name = "atlas.nvim",
 	dir = "/Users/emrearmagan/development/nvim/atlas/atlas.nvim",
@@ -72,12 +103,7 @@ return {
 			},
 
 			repo_config = {
-				paths = {
-					["emrearmagan/*"] = "~/development/*",
-					["emrearmagan/*.nvim"] = "~/development/nvim/*.nvim",
-					["emrearmagan/atlas.nvim"] = "~/development/nvim/atlas/atlas.nvim",
-					["foodhumble-group/Foodhumble-project"] = "~/development/projects/foodhumble/Foodhumble-project",
-				},
+				paths = repo_paths({ "~/development" }),
 			},
 
 			---@type AtlasGitHubPullsConfig
