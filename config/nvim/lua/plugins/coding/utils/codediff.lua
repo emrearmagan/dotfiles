@@ -32,7 +32,8 @@ return {
 					view = {
 						next_hunk = "]h",
 						prev_hunk = "[h",
-						stage_hunk = "<leader>gs",
+						stage_hunk = false,
+						unstage_hunk = false,
 						toggle_compact = "gc",
 						next_file = { "]f", "<Tab>" },
 						prev_file = { "[f", "<S-Tab>" },

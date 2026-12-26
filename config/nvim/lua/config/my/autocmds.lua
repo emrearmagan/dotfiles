@@ -37,6 +37,31 @@ vim.api.nvim_create_autocmd({ "VimResized" }, {
 	end,
 })
 
+-- Close quickfix and side panels when quitting the last normal window, so Neovim quits too.
+vim.api.nvim_create_autocmd("QuitPre", {
+	group = augroup("close_last_panels"),
+	callback = function()
+		local panels = { qf = true, trouble = true, ["neo-tree"] = true }
+		if panels[vim.bo.filetype] then
+			return
+		end
+
+		local current = vim.api.nvim_get_current_win()
+		local others = vim.tbl_filter(function(win)
+			return win ~= current and vim.api.nvim_win_get_config(win).relative == ""
+		end, vim.api.nvim_tabpage_list_wins(0))
+		for _, win in ipairs(others) do
+			if not panels[vim.bo[vim.api.nvim_win_get_buf(win)].filetype] then
+				return
+			end
+		end
+
+		for _, win in ipairs(others) do
+			vim.api.nvim_win_close(win, true)
+		end
+	end,
+})
+
 -- Close some filetypes with <q>.
 vim.api.nvim_create_autocmd("FileType", {
 	group = augroup("close_with_q"),
