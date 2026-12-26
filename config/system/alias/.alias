@@ -177,10 +177,27 @@ alias gcob='gco'
 alias gswitch='git checkout $(git branch --format="%(refname:short)%09%(upstream:track)" | fzf --delimiter="\t" --with-nth=1,2 --height 40% --layout=reverse --prompt="local branch> " --preview="git log --oneline --decorate --graph --color=always {1} | head -80" | cut -f1)'
 
 # Maintenance
-# Fetch + prune, pull, then delete local branches whose upstream is gone.
-alias git-sync="git fetch --prune && git pull && git for-each-ref --format='%(refname:lstrip=2) %(upstream:track) %(worktreepath)' refs/heads | awk '\$2 == \"[gone]\" && NF == 2 {printf \"%s%c\", \$1, 0}' | xargs -0 -r git branch -d --"
-# Delete local branches already merged into HEAD (skips master/main/dev/current).
-alias git-purge='git branch --merged | egrep -v "(^\*|master|main|dev|integration)" | xargs git branch -d'
+# Pull, then offer to delete merged or gone branches and refs of removed remotes.
+git-sync() {
+  git fetch --prune || return
+  git pull
+
+  local branches refs answer
+  branches=$({
+    git for-each-ref --format='%(refname:lstrip=2) %(upstream:track) %(worktreepath)' refs/heads | awk '$2 == "[gone]" && NF == 2 { print $1 }'
+    git for-each-ref --merged=origin/HEAD --format='%(refname:lstrip=2) %(worktreepath)' refs/heads | awk 'NF == 1 { print $1 }'
+  } | sort -u | grep -vE 'master|main|dev|integration')
+  refs=$(git for-each-ref --format='%(refname:lstrip=2)' refs/remotes | grep -vE "^($(git remote | paste -sd '|' -))/")
+  [ -n "$branches$refs" ] || { echo 'Nothing to clean up.'; return 0; }
+
+  [ -n "$branches" ] && git branch --color --list ${(f)branches}
+  [ -n "$refs" ] && git branch -r --color --list ${(f)refs}
+  read -r 'answer?Delete these branches? [y/N] '
+  [[ $answer == [yY] ]] || return 0
+
+  [ -n "$branches" ] && git branch -D -- ${(f)branches}
+  [ -n "$refs" ] && git branch -dr -- ${(f)refs}
+}
 # Hard-reset all submodules — wipes uncommitted submodule changes.
 alias submodule-reset='git submodule deinit -f . && git submodule update --init --recursive'
 
